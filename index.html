@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmarking — Depilação a Laser | Realser</title>
+  <meta name="description" content="Mineração de criativos, anunciantes e ofertas sobre Depilação a Laser no Meta Ads Brasil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #FF6009;
+      --orange-light: #FF7A2F;
+      --orange-faint: #FFF3EC;
+      --teal: #3BD8C3;
+      --dark: #1A1A2E;
+      --gray: #64748B;
+      --gray-light: #F1F5F9;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #F8FAFC;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--dark);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .logo-text span { color: var(--orange); }
+    .badge-header {
+      background: var(--orange);
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #16213E 60%, #0F3460 100%);
+      padding: 72px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(255,96,9,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(59,216,195,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,96,9,0.15);
+      border: 1px solid rgba(255,96,9,0.4);
+      color: var(--orange);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+    }
+    .hero-meta-item .dot {
+      width: 8px; height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* LAYOUT */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+    }
+    .section-divider {
+      width: 40px;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .stat-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* SECTION */
+    section { margin-bottom: 56px; }
+
+    /* ADVERTISERS TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-size: 0.9rem;
+    }
+    thead {
+      background: var(--dark);
+    }
+    thead th {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255,255,255,0.75);
+      padding: 14px 18px;
+      text-align: left;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--orange-faint); }
+    tbody td {
+      padding: 14px 18px;
+      vertical-align: top;
+      color: #374151;
+    }
+    tbody td strong { color: var(--dark); font-weight: 700; }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .tag-rede { background: #FEF3C7; color: #92400E; }
+    .tag-clinica { background: #DCFCE7; color: #166534; }
+    .tag-b2b { background: #EDE9FE; color: #5B21B6; }
+    .tag-conteudo { background: #DBEAFE; color: #1E40AF; }
+
+    /* OFFER CARDS */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .offer-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--orange);
+    }
+    .offer-card.teal::before { background: var(--teal); }
+    .offer-card.purple::before { background: #8B5CF6; }
+    .offer-card.blue::before { background: #3B82F6; }
+    .offer-card.green::before { background: #10B981; }
+    .offer-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    .offer-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .offer-desc {
+      color: var(--gray);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .offer-example {
+      background: var(--gray-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #374151;
+      font-style: italic;
+      border-left: 3px solid var(--orange);
+    }
+    .offer-example.teal { border-left-color: var(--teal); }
+    .offer-example.purple { border-left-color: #8B5CF6; }
+    .offer-example.blue { border-left-color: #3B82F6; }
+    .offer-example.green { border-left-color: #10B981; }
+
+    /* ANGLE CARDS */
+    .angles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .angle-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .angle-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--orange);
+      opacity: 0.25;
+      line-height: 1;
+      min-width: 48px;
+    }
+    .angle-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .angle-quotes {
+      margin-bottom: 12px;
+    }
+    .angle-quote {
+      display: block;
+      color: var(--orange);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .angle-who {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .angle-insight {
+      background: var(--orange-faint);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .insight-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* OPPORTUNITIES */
+    .opp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .opp-card {
+      background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .opp-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(255,96,9,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .opp-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .opp-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .opp-body {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* COMPETITOR WATCH */
+    .watch-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .watch-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .watch-icon {
+      width: 40px; height: 40px;
+      background: var(--orange-faint);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .watch-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .watch-reason {
+      color: var(--gray);
+      font-size: 0.82rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.8rem;
+    }
+    footer strong { color: var(--orange); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .angle-card { grid-template-columns: 1fr; }
+      .angle-number { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-text">Real<span>ser</span></div>
+    <span class="badge-header">Benchmarking Competitivo</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-label">Meta Ads · Mineração de Mercado</div>
+    <h1>Depilação <span>a Laser</span></h1>
+    <p>Análise de criativos, anunciantes e ofertas ativos no Meta Ads Brasil — campanhas com 90+ dias de veiculação.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span> 20 anúncios analisados</div>
+      <div class="hero-meta-item"><span class="dot"></span> 11 anunciantes únicos</div>
+      <div class="hero-meta-item"><span class="dot"></span> Fonte: Meta Ad Library</div>
+      <div class="hero-meta-item"><span class="dot"></span> Atualizado em 09/04/2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">20</div>
+      <div class="stat-label">Anúncios coletados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">11</div>
+      <div class="stat-label">Anunciantes únicos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">90+</div>
+      <div class="stat-label">Dias ativos (mínimo)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">6</div>
+      <div class="stat-label">Ângulos de copy mapeados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">5</div>
+      <div class="stat-label">Modelos de oferta identificados</div>
+    </div>
+  </div>
+
+  <!-- ANUNCIANTES -->
+  <section>
+    <div class="section-title">Anunciantes Identificados</div>
+    <div class="section-sub">Quem está investindo em depilação a laser no Brasil agora</div>
+    <div class="section-divider"></div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Anunciante</th>
+            <th>Tipo</th>
+            <th>Volume</th>
+            <th>Destaque estratégico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Espaçolaser</strong></td>
+            <td><span class="tag tag-rede">Rede Nacional</span></td>
+            <td>4 anúncios</td>
+            <td>Oferta de preço fixo: 10 sessões de axila por R$ 89. Criativo repetido em múltiplos conjuntos.</td>
+          </tr>
+          <tr>
+            <td><strong>Pello Menos Depilação</strong></td>
+            <td><span class="tag tag-rede">Rede/Franquia</span></td>
+            <td>4 anúncios</td>
+            <td>"Sem agendamento, sem burocracia — é só chegar e fazer." Diferencial de conveniência operacional.</td>
+          </tr>
+          <tr>
+            <td><strong>GiO Batel Estética Avançada</strong></td>
+            <td><span class="tag tag-clinica">Clínica Local</span></td>
+            <td>1 anúncio</td>
+            <td>"40 sessões pelo preço de 20." Promoção relâmpago com parcelamento em 12x sem juros.</td>
+          </tr>
+          <tr>
+            <td><strong>GiOlaser Pátio Cianê</strong></td>
+            <td><span class="tag tag-clinica">Clínica Local</span></td>
+            <td>1 anúncio</td>
+            <td>Foca em foliculite + todos os fototipos. "Clínica referência em depilação a laser."</td>
+          </tr>
+          <tr>
+            <td><strong>Lisô Laser — Itapema</strong></td>
+            <td><span class="tag tag-clinica">Clínica Local</span></td>
+            <td>1 anúncio</td>
+            <td>Lead magnet: "presente exclusivo" para mulheres que nunca fizeram depilação a laser.</td>
+          </tr>
+          <tr>
+            <td><strong>Laser Touch Goiânia</strong></td>
+            <td><span class="tag tag-clinica">Clínica Local</span></td>
+            <td>1 anúncio</td>
+            <td>Copy educacional com hashtags. Tom informativo, sem oferta de preço.</td>
+          </tr>
+          <tr>
+            <td><strong>LypeDepyl Blumenau</strong></td>
+            <td><span class="tag tag-clinica">Clínica Local</span></td>
+            <td>1 anúncio</td>
+            <td>Anúncio mais longevo (700+ dias ativo). Copy simples: tecnologia Triple Wave como argumento.</td>
+          </tr>
+          <tr>
+            <td><strong>ArqueSpa</strong></td>
+            <td><span class="tag tag-clinica">Clínica Premium</span></td>
+            <td>1 anúncio</td>
+            <td>Posicionamento wellness/refúgio. Não menciona depilação diretamente — foco em bem-estar.</td>
+          </tr>
+          <tr>
+            <td><strong>Instituto Lavor</strong></td>
+            <td><span class="tag tag-clinica">Multi-serviços</span></td>
+            <td>1 anúncio</td>
+            <td>Anúncio mais antigo (set/2023). Parcelamento em 10x, avaliação com especialista grátis.</td>
+          </tr>
+          <tr>
+            <td><strong>Gabriela Fachini Mentora</strong></td>
+            <td><span class="tag tag-conteudo">Conteúdo B2B</span></td>
+            <td>2 anúncios</td>
+            <td>Mentora de depilação a laser para profissionais. Conteúdo técnico sobre parâmetros e fototipos.</td>
+          </tr>
+          <tr>
+            <td><strong>Pimenta Estética Ads / Medical San</strong></td>
+            <td><span class="tag tag-b2b">Fornecedor B2B</span></td>
+            <td>2 anúncios</td>
+            <td>Venda de equipamentos (Ácrus Triple Wave / Hakon 4D). Não são concorrentes diretos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- OFERTAS -->
+  <section>
+    <div class="section-title">Modelos de Oferta</div>
+    <div class="section-sub">Como o mercado está estruturando as propostas de valor</div>
+    <div class="section-divider"></div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-icon">💰</div>
+        <div class="offer-name">Preço âncora por área</div>
+        <div class="offer-desc">Pacote fixo por área corporal com preço explícito no criativo. Cria percepção de acessibilidade e facilita a decisão.</div>
+        <div class="offer-example">"10 sessões de axilas por R$ 89" — Espaçolaser</div>
+      </div>
+      <div class="offer-card teal">
+        <div class="offer-icon">🎁</div>
+        <div class="offer-name">Sessões grátis como isca</div>
+        <div class="offer-desc">Elimina a barreira de entrada. O cliente experimenta sem compromisso financeiro. Ideal para quem nunca fez o procedimento.</div>
+        <div class="offer-example teal">"3 sessões grátis — axila ou faixa de barba, você escolhe" — Pello Menos</div>
+      </div>
+      <div class="offer-card purple">
+        <div class="offer-icon">🎀</div>
+        <div class="offer-name">Lead magnet / presente exclusivo</div>
+        <div class="offer-desc">Captura contato com promessa de benefício tangível. Funciona bem para quem ainda está no topo do funil.</div>
+        <div class="offer-example purple">"Clique e ganhe um presente exclusivo para começar sua jornada" — Lisô Laser</div>
+      </div>
+      <div class="offer-card blue">
+        <div class="offer-icon">⚡</div>
+        <div class="offer-name">Promoção relâmpago com volume</div>
+        <div class="offer-desc">Usa ancoragem de quantidade + urgência. "40 sessões pelo preço de 20" cria percepção de grande desconto.</div>
+        <div class="offer-example blue">"Promoção Relâmpago ⚡ — 40 sessões pelo preço de 20, parcelamento em 12x" — GiO Batel</div>
+      </div>
+      <div class="offer-card green">
+        <div class="offer-icon">🚀</div>
+        <div class="offer-name">Conveniência como oferta</div>
+        <div class="offer-desc">O diferencial não é preço — é ausência de fricção. "Sem agendamento" vira oferta em si para público com rotina corrida.</div>
+        <div class="offer-example green">"Sem consulta, sem agendamento: é só chegar e fazer!" — Pello Menos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÂNGULOS DE COPY -->
+  <section>
+    <div class="section-title">Ângulos de Copy Recorrentes</div>
+    <div class="section-sub">Padrões de mensagem que o mercado validou com investimento contínuo</div>
+    <div class="section-divider"></div>
+    <div class="angles-grid">
+      <div class="angle-card">
+        <div class="angle-number">01</div>
+        <div>
+          <div class="angle-title">Dor física + problema estético (mais usado)</div>
+          <div class="angle-quotes">
+            <span class="angle-quote">"Quer se livrar dos pelos, da foliculite e da lâmina?"</span>
+            <span class="angle-quote">"Se você sofre com pelos, alergia ou foliculite..."</span>
+          </div>
+          <div class="angle-who">Usado por: GiOlaser, Lisô Laser, Laser Touch</div>
+          <div class="angle-insight">
+            <span class="insight-label">Insight para Realser</span>
+            Foliculite é uma dor subexplorada — a maioria menciona "pelos indesejados" de forma genérica. Criativos que nomeiam foliculite diretamente tendem a ter reconhecimento imediato no público feminino 25-45.
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">02</div>
+        <div>
+          <div class="angle-title">Praticidade / sem burocracia</div>
+          <div class="angle-quotes">
+            <span class="angle-quote">"Sem agendamento, sem consulta — é só chegar e fazer"</span>
+            <span class="angle-quote">"Atendimento rápido e prático. Resultados visíveis desde as primeiras sessões."</span>
+          </div>
+          <div class="angle-who">Usado por: Pello Menos (4 anúncios)</div>
+          <div class="angle-insight">
+            <span class="insight-label">Insight para Realser</span>
+            Pello Menos aposta tudo na conveniência. Se a clínica não tem walk-in, o contraponto é: "WhatsApp direto, agendamento em 2 minutos". Não tente copiar — diferencie pela experiência personalizada.
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">03</div>
+        <div>
+          <div class="angle-title">Resultado desde a primeira sessão</div>
+          <div class="angle-quotes">
+            <span class="angle-quote">"Resultados visíveis desde as primeiras sessões"</span>
+            <span class="angle-quote">"Usando desde a primeira sessão os parâmetros ideais, resultado na 1ª sessão!"</span>
+          </div>
+          <div class="angle-who">Usado por: Pello Menos, LypeDepyl, GiOlaser</div>
+          <div class="angle-insight">
+            <span class="insight-label">Insight para Realser</span>
+            Expectativa de resultado imediato é uma objeção disfarçada. Usar "desde a primeira sessão" antecipa a dúvida. Funciona bem junto com depoimentos curtos em vídeo mostrando a evolução.
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">04</div>
+        <div>
+          <div class="angle-title">Tecnologia / todos os fototipos</div>
+          <div class="angle-quotes">
+            <span class="angle-quote">"Triple Wave — todos os tipos de pele e pelo, inclusive os mais claros e finos"</span>
+            <span class="angle-quote">"Todos os tipos de pele — mais conforto e agilidade sem uso de gel"</span>
+          </div>
+          <div class="angle-who">Usado por: LypeDepyl, GiOlaser, Pimenta Estética</div>
+          <div class="angle-insight">
+            <span class="insight-label">Insight para Realser</span>
+            Argumento técnico que resolve objeção silenciosa: "será que funciona na minha pele?". Poderoso para público moreno/escuro que já tentou e não teve resultado. Realser pode usar se o equipamento suporta todos os fototipos.
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">05</div>
+        <div>
+          <div class="angle-title">Antes do verão / sazonalidade</div>
+          <div class="angle-quotes">
+            <span class="angle-quote">"Essa é a sua chance de mudar isso antes do verão ☀️"</span>
+          </div>
+          <div class="angle-who">Usado por: Lisô Laser</div>
+          <div class="angle-insight">
+            <span class="insight-label">Insight para Realser</span>
+            Sazonalidade funciona como urgência natural. Setembro–novembro é o período ideal para essa abordagem. Para outras épocas, substituir por gatilhos de ocasião: "antes do carnaval", "verão do ano que vem começa agora".
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">06</div>
+        <div>
+          <div class="angle-title">Posicionamento wellness / bem-estar</div>
+          <div class="angle-quotes">
+            <span class="angle-quote">"Um verdadeiro refúgio em meio à correria do dia a dia"</span>
+            <span class="angle-quote">"Tratamentos que renovam a pele e recarregam as energias"</span>
+          </div>
+          <div class="angle-who">Usado por: ArqueSpa (único no segmento)</div>
+          <div class="angle-insight">
+            <span class="insight-label">Insight para Realser</span>
+            Ângulo mais premium e menos explorado. Alinha com o posicionamento "Beleza Saudável" da Realser. Depilação posicionada como autocuidado, não apenas estética. Pode funcionar como criativo de topo de funil para audiência mais qualificada.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPORTUNIDADES -->
+  <section>
+    <div class="section-title">Oportunidades para a Realser</div>
+    <div class="section-sub">O que o mercado está deixando em aberto</div>
+    <div class="section-divider"></div>
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="opp-num">Oportunidade 01</div>
+        <div class="opp-title">Foliculite como dor principal</div>
+        <div class="opp-body">Apenas GiOlaser menciona foliculite diretamente. Criar um criativo centrado nessa dor específica pode gerar alto reconhecimento e CPL menor por menor concorrência no leilão.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">Oportunidade 02</div>
+        <div class="opp-title">"1ª sessão grátis + avaliação"</div>
+        <div class="opp-body">A Pello Menos usa "3 sessões grátis" como isca. A Realser pode adaptar: "avaliação gratuita + 1ª sessão experimental" como oferta de entrada, sem comprometer a margem em 3 sessões.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">Oportunidade 03</div>
+        <div class="opp-title">Posicionamento "Beleza Saudável"</div>
+        <div class="opp-body">Nenhum concorrente usa o ângulo de saúde da pele + depilação. Realser pode criar uma narrativa própria: "depilação que cuida da sua pele, não só remove pelo", alinhando com o posicionamento de marca.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">Oportunidade 04</div>
+        <div class="opp-title">Depoimentos em vídeo curto</div>
+        <div class="opp-body">Nenhum dos anúncios coletados usa depoimento de cliente em formato de vídeo curto (UGC). É o formato com menor CPL no Meta atualmente e a Realser tem 3 vídeos de Indaiatuba disponíveis.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-num">Oportunidade 05</div>
+        <div class="opp-title">Audiência de mulheres que nunca tentaram</div>
+        <div class="opp-body">Lisô Laser é o único que foca explicitamente em "quem nunca fez depilação a laser". Esse público é maior, menos disputado e tem CPL historicamente mais baixo — é o topo do funil mais eficiente.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCORRENTES A MONITORAR -->
+  <section>
+    <div class="section-title">Anunciantes para Monitorar</div>
+    <div class="section-sub">Quem está com criativos mais maduros e estratégia consistente</div>
+    <div class="section-divider"></div>
+    <div class="watch-list">
+      <div class="watch-item">
+        <div class="watch-icon">🔍</div>
+        <div>
+          <div class="watch-name">Pello Menos Depilação</div>
+          <div class="watch-reason">4 criativos ativos, estratégia consistente de conveniência. Maior volume de anúncios do segmento. Rede em expansão.</div>
+        </div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-icon">🔍</div>
+        <div>
+          <div class="watch-name">Espaçolaser</div>
+          <div class="watch-reason">Referência nacional. O preço âncora de R$ 89/10 sessões está treinando o mercado. Benchmark de oferta para qualquer clínica local.</div>
+        </div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-icon">🔍</div>
+        <div>
+          <div class="watch-name">GiOlaser / GiO Batel</div>
+          <div class="watch-reason">Clínica local com duas páginas ativas. Copy mais elaborada do segmento regional. Menção direta a foliculite.</div>
+        </div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-icon">🔍</div>
+        <div>
+          <div class="watch-name">LypeDepyl Blumenau</div>
+          <div class="watch-reason">Anúncio mais longevo (700+ dias). Sinal claro de que o criativo está convertendo. Copy simples sobre tecnologia — vale estudar o formato.</div>
+        </div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-icon">🔍</div>
+        <div>
+          <div class="watch-name">Lisô Laser — Itapema</div>
+          <div class="watch-reason">Estratégia de lead magnet com "presente exclusivo". Abordagem diferenciada de funil — segmentar mulheres que nunca fizeram o procedimento.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Gerado via Meta Ad Library (Apify) &mdash; <strong>09/04/2026</strong> &mdash; Uso interno Realser</p>
+</footer>
+
+</body>
+</html>

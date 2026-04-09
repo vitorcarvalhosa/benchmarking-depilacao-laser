@@ -469,10 +469,133 @@
     }
     footer strong { color: var(--orange); }
 
+    /* CREATIVES */
+    .creatives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .creative-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .creative-media {
+      width: 100%;
+      background: #000;
+      position: relative;
+    }
+    .creative-media video,
+    .creative-media img {
+      width: 100%;
+      display: block;
+      max-height: 400px;
+      object-fit: cover;
+    }
+    .creative-media video { max-height: 420px; object-fit: contain; background: #111; }
+    .creative-cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: #000;
+    }
+    .creative-cards-row img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .format-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .creative-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .creative-advertiser {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .creative-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+    .creative-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--dark);
+    }
+    .creative-date {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+    .creative-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+    .creative-text {
+      font-size: 0.82rem;
+      color: #374151;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .creative-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .creative-cta-badge {
+      background: var(--orange-faint);
+      color: var(--orange);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .creative-lib-link {
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .creative-lib-link:hover { color: var(--orange); }
+
     /* RESPONSIVE */
     @media (max-width: 640px) {
       .angle-card { grid-template-columns: 1fr; }
       .angle-number { font-size: 1.2rem; }
+      .creative-cards-row img { height: 120px; }
     }
   </style>
 </head>
@@ -527,6 +650,398 @@
       <div class="stat-label">Modelos de oferta identificados</div>
     </div>
   </div>
+
+  <!-- CRIATIVOS -->
+  <section>
+    <div class="section-title">Criativos na Íntegra</div>
+    <div class="section-sub">Todos os anúncios coletados — vídeos e imagens reais veiculados no Meta Ads</div>
+    <div class="section-divider"></div>
+    <div class="creatives-grid">
+
+      <!-- AD 1: Espaçolaser VIDEO -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/564611977_1134871898273973_7644747342274731253_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=eSooqjQatmcQ7kNvwFZWF19&_nc_oc=AdrzksX5lsKjB_zdciCvygpqIjnU9fTB0VaxE7Hl87V_Df96CWxsgvIdJmKv8iJzYos&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af1TY_xQtbq8mvkE7KSqvCdtC0ki6IcJVRj1VtpCBr-jrw&oe=69DDCDAB">
+            <source src="https://video-hou1-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQPrmA01vuhY6OZp1hOERB_CR662HY4kvRAXg_PgpU_4bo-t3Dk4bmf5rizw12wSjBuExzfH48lEAt_w-t7pyQQa-rVNOowlQV20lx949DnAfg.mp4?_nc_cat=104&_nc_sid=5e9851&_nc_ht=video-hou1-1.xx.fbcdn.net&_nc_ohc=U5K03zhtdMIQ7kNvwF5_lf3&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEzNjcxNTY2NzQ5NzUwMDcsImFzc2V0X2FnZV9kYXlzIjoxNzQsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=a96f11daa357eab0&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC82ODRERUUxRjQyOUVFNkE1OTU2OUFEQTYyNkZDMDRBMF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0EyNDA5QjhEQzA3OTEyQTI5RjMyOUExRkJGRTMyNjk3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACa-1Lb__trtBBUCKAJDMywXQDKAAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&_nc_zt=28&oh=00_Af2B01GALxwb6S4FPKPPNkOGSjSIffXOVlL4dsmznhMdxg&oe=69DDB2C8" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/565107157_683684068108109_1744075600959643769_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=104&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=i8C-XjEP1t8Q7kNvwH3mrBa&_nc_oc=AdrRszJzrm07iUTyPtoCqkmQiZEX20jQafKAwvVE4LD37OSe2pqI3bvLXmr31ynpV48&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af3zNo_6hyvY5RdlVn3_dz2GpdSMwBNcMqOkyw-fbHCu2g&oe=69DDCF32" alt="Espaçolaser" />
+            <div><div class="creative-name">Espaçolaser</div><div class="creative-date">out/2025 · Ativo há 174 dias</div></div>
+          </div>
+          <div class="creative-title">10 sessões de axilas por R$ 89</div>
+          <div class="creative-text">Garanta 10 sessões de depilação a laser nas axilas por R$ 89 na Espaçolaser.</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Saiba mais</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1337373971123457" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 3: Espaçolaser VIDEO 2 -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/572073768_1360239848965114_6858183423812240394_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=w_T-jTgTEEEQ7kNvwFIrA2r&_nc_oc=AdplNPXw1SqJNgiou-biTg-85vofXRyUEveSa4eZQxU98XH5PG_uykp4lTdy5L41qiA&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2qxvoPY3RtrwZSz1mF49GWnq4KDG32B5rGghuIQSvngA&oe=69DDB3E3">
+            <source src="https://video-hou1-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQO3Ujj2CYcT1UUFHI970rVZe0mUIq6D3VUb4iS4e6aMEWoFcf6gFtD0lpNhb_HJJsNETCw1XL0k2fXMaKA0nhH4O65cCvFiGbYGhmKoT_8qAg.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=video-hou1-1.xx.fbcdn.net&_nc_ohc=4OcYDRR-akIQ7kNvwE_OVJm&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjgxNDcyMTI3MTQyOTMyNywiYXNzZXRfYWdlX2RheXMiOjE2MywidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjIwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=2adca952e42a62c2&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8xQzQ2RDJBMjhGRTlEMURENzMxNzdGRkFBRUM5MTc4QV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzdDNDdFQjgzNkMwN0MxM0U5MTREREYyRERBNkYwMUEyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACae48u_gr_yAhUCKAJDMywXQDRVP3ztkWgYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&_nc_zt=28&oh=00_Af2YFopolKGUaMR0siULyJP25WqcIBoM0uj9MJpHlBasMg&oe=69DDBEC8" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/572122293_1523568012123805_5607319757374605172_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=105&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jxaSHhS9lnkQ7kNvwHC44zl&_nc_oc=Adoeiv6ohNPCD6a8XYze59vnNVh7mp8PXqtww1dHIsmIzo9pyP_VFdf8Q5RHDDQTlfM&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af0fsR7b1Wux0ZTk9_YQtDjo3q2SnPtAkVCM6Hxjk6X_Xg&oe=69DDD14E" alt="Espaçolaser" />
+            <div><div class="creative-name">Espaçolaser</div><div class="creative-date">out/2025 · Ativo há 163 dias</div></div>
+          </div>
+          <div class="creative-title">10 sessões de axilas por R$ 89</div>
+          <div class="creative-text">Garanta 10 sessões de depilação a laser nas axilas por R$ 89 na Espaçolaser.</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Agendar</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=750138184721149" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 5: Gabriela Fachini VIDEO 1 -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/541421769_625943790299942_8453423077127298032_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=KlrTzCRCh08Q7kNvwFm_aLw&_nc_oc=AdrrFAq1-c0pmjWv8zw5gpOCVSHtOeIBY01Vtq9w08nrsKC6NXTyNjQ5N3DAtKkc_JU&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2IFuc9Jc5hleD6p9MUlh6jXXZdVqlZquaylT0NvSM7wQ&oe=69DDD290">
+            <source src="https://video-hou1-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNbx_gtZE_5D3Z18yvC_pNRz1ce40F5B_pj60_86GFfabXujMx5Mv3BUbO6mpFAkeWeM8g69yiY39XifQZsAaYAaY_gZdupJDxsR87m2w.mp4?_nc_cat=108&_nc_sid=8bf8fe&_nc_ht=video-hou1-1.xx.fbcdn.net&_nc_ohc=lEDhSh_lUgcQ7kNvwEFO8B8&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTQ3NDU4OTgzMzU4OTUzOCwiYXNzZXRfYWdlX2RheXMiOjIyMywidmlfdXNlY2FzZV9pZCI6MTAxMDEsImR1cmF0aW9uX3MiOjg4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&_nc_zt=28&oh=00_Af14-Q1U-OM3542zOwuaBKQnvtMicYgL5eki4C0xOsC6gQ&oe=69DDCCAA" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/540901500_660023347120244_7159459991077516475_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=108&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=WzpxKfeqjE0Q7kNvwFrZxTA&_nc_oc=Adq30eGpK_KtQ5m6hC83SpDqLhLvQ4K6-0ehpbin4I7aRPhMU3v1O4rhzFOhPD69WIo&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2fXKpQ1K6tROE1lYGaaU5Q_Q0_mlnaT-3hgkDWry9aAg&oe=69DDBC33" alt="Gabriela Fachini" />
+            <div><div class="creative-name">Gabriela Fachini Mentora</div><div class="creative-date">ago/2025 · Ativo há 223 dias</div></div>
+          </div>
+          <div class="creative-text">Parece um jogo de palavras mas é como a tecnologia da depilação a laser vai gerar resultado para o paciente e você precisa compreender como funciona. Mais do que o comprimento de onda, você precisa ter domínio dos parâmetros...</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Ver perfil IG</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=4092935080956796" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 6: instituto_lavor_ IMAGE -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Imagem</span>
+          <img src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/377464256_782687180326141_5848999429744010726_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=31JfYOQwPsgQ7kNvwGI1uD8&_nc_oc=AdrFw1OLkKw-WmdK9qcQOLO7gSDYiLGskC11prqm8yzeTF-ydeNeUzo8fuWAcljFEmk&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af0yWdtn9lxbh1DvsFwjiNH222BMyUQp1lHfVFm701QUaA&oe=69DDC7F4" alt="instituto_lavor_ ad" />
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/377985033_2511990898978727_804632945678260761_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=102&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=VvVxbq7EhiEQ7kNvwFjhRfy&_nc_oc=Adp6tyrDQsWsXcY0Igrmwcjhxsc4wpqQkpyRqc1hvFfrztyJvaDRraGRvbEAUdfOZBk&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af0fbiD2cDgXCb4GaSjyRzURjuoVXpiJH0iy-Jou9K_7xQ&oe=69DDAD9D" alt="Instituto Lavor" />
+            <div><div class="creative-name">Instituto Lavor</div><div class="creative-date">set/2023 · Ativo há 898 dias</div></div>
+          </div>
+          <div class="creative-title">Converse conosco</div>
+          <div class="creative-text">Agenda Aberta para Fortaleza!! Já pensou em fazer aquele super procedimento estético com um precinho promocional especial e ainda ganhar uma avaliação com uma especialista? Somente no Instituto Lavor você possui serviços Odontológicos e Estéticos com precinhos que cabem no seu bolso, e você ainda parcela em até 10x sem juros!</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">WhatsApp</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1740042686409298" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 7: Gabriela Fachini VIDEO 2 -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/545193921_1761508037840201_5773885753592143665_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7Qup5yXXr-IQ7kNvwHNwsF9&_nc_oc=AdqD1KiSBgteROxJzw0rCcvaQGaJXK8y2QcGSXINLqpgLGgemAPTJ94eqQTDc1EM_Rs&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af3dqjFRSLq4MekoR2J78B1lEoIKdfJJjFb03g7Yp6-hTQ&oe=69DDA1D4">
+            <source src="https://video-hou1-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQP144YBtSeTzWnplnRrvlUxYLISaBFQ3-RtlKEWOrlR6cpHsWtbGiUGZV0QLNJpsCMcwCD5LXxKzu7lE0ZcX6jdvboEVso1mU8UWS0pIQ.mp4?_nc_cat=103&_nc_sid=8bf8fe&_nc_ht=video-hou1-1.xx.fbcdn.net&_nc_ohc=uNshZbin3uIQ7kNvwG2T5QY&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6NzQ3NDEwODk0OTU3MzE4LCJhc3NldF9hZ2VfZGF5cyI6MjEyLCJ2aV91c2VjYXNlX2lkIjoxMDEwMSwiZHVyYXRpb25fcyI6ODYsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&_nc_zt=28&oh=00_Af3np87LW1418Gf49v2T4hOFVlCMqvB668YfQ0V1YhM-FQ&oe=69DDD4DF" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/545372659_708051708943399_5702494064532847721_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=110&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=OGZErC8vJSkQ7kNvwHAWBlG&_nc_oc=AdqoJ1O-T3LDriav435LKWBZZfHIHfzmpZyXfNCa4uAuyAwuKACRQcM-upJkxFb78po&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2ofxmSrzpI5LgD0f9tEjQ-GOJ_JthB4Q7pHunu-8fvBg&oe=69DDAC02" alt="Gabriela Fachini" />
+            <div><div class="creative-name">Gabriela Fachini Mentora</div><div class="creative-date">set/2025 · Ativo há 212 dias</div></div>
+          </div>
+          <div class="creative-text">Você tá fazendo tudo certinho... mas o pelo insiste em voltar? Se você é da turma que começa com 3 sessões de varredura e depois parte pro pontual... talvez esteja aí o motivo do resultado travado.</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Ver perfil IG</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1519748366129287" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 8: verlanadias IMAGE -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Imagem</span>
+          <img src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/555565528_1328199761985059_8279403826180735962_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=68G7DhMnkxAQ7kNvwGo4bqv&_nc_oc=AdpULK66RjGh_dl0RrHYzs5FuVLZRDCX2bJPj9n97ZV1cBqFVuxcBZamx56WuNBlZ-Y&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af0Z5FL9l0MT26FNKaZnowvnAkFWU_YZq7acQJ9HNJdhSA&oe=69DDB69A" alt="verlanadias ad" />
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.cdninstagram.com/v/t51.82787-19/618499508_17940225999103258_7296700050504542670_n.jpg?stp=dst-jpg_s206x206_tt6&_nc_cat=104&ccb=7-5&_nc_sid=525117&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MzIuQzMifQ%3D%3D&_nc_ohc=_AvLbYDKZycQ7kNvwFgC8qq&_nc_oc=AdqZM4Qr-7Cc3Id4EOjoWw-XGiNJrjPdfwXtriLxQiCgWoJfmGYmaL6O5BT1SiOGoAA&_nc_zt=24&_nc_ht=scontent-hou1-1.cdninstagram.com&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af0yQNg_dAD-fBY9OKF1_d9N3o5m22x3PjDGNrSYiOIqoA&oe=69DDCB56" alt="verlanadias" />
+            <div><div class="creative-name">verlanadias_esteticaaa</div><div class="creative-date">set/2025</div></div>
+          </div>
+          <div class="creative-text">(Sem texto — anúncio visual puro)</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Ver perfil IG</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=775054912004531" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 9: Pello Menos DCO - 2 imagens -->
+      <div class="creative-card">
+        <div class="creative-media" style="position:relative;">
+          <span class="format-badge">DCO · Carrossel</span>
+          <div class="creative-cards-row">
+            <img src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/549346347_763823649596942_957819301175762861_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=RKSR3pghXdsQ7kNvwEyhdpb&_nc_oc=AdqievGCAvo3z7Qkl5y89lUSlJ1eA46KJ0YR7PieWiWZcIPhfGZhtz_2EfrGgAPApr4&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af0-2Q2iK4m0OujIWU2m1z-bvREEjxCxWWvQJxc_1EI73w&oe=69DDB662" alt="card 1" />
+            <img src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/549987787_2094913074250334_8884355144307615424_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=B47aqD-mqKAQ7kNvwEQT8uu&_nc_oc=AdpOeN3MnNB4cUx4dUbv4P24BjmcQjLuAyacIUFzvexWhpDOTE4cJ5m3n5-64w0fn84&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2iail8_GrMvAif9x0aEzb7njB4IZcWemxVKBjs7a12GA&oe=69DDCF9F" alt="card 2" />
+          </div>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/550340444_2102847466917132_6307995946303236346_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=104&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=_6cnyGKEd2AQ7kNvwFD6Qt1&_nc_oc=AdoPz2Owg5Mkdyt8Qu1BnG4gjWHv7e9o7ratbDgrJ5qrByROOw8mEY31BeM4SpGQDtQ&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2RXR2YYf9Nr1tPl89m0GH0OVjzXsPwMdTaXWBWQjO8OQ&oe=69DDB415" alt="Pello Menos" />
+            <div><div class="creative-name">Pello Menos Depilação</div><div class="creative-date">set/2025</div></div>
+          </div>
+          <div class="creative-text">Três chances de conhecer o Laser Pello Menos. Experimente o conforto e a durabilidade da depilação a laser. Você escolhe a área: axila ou faixa da barba. Tudo isso com 3 sessões grátis para sentir a diferença. 👉 Sem agendamento, mais praticidade para você!</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Saiba mais</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=808781564900465" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 10: Pimenta Estética IMAGE -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Imagem · B2B</span>
+          <img src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/526490760_1555856895392596_1110396535523068866_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=MxGxVEibWP8Q7kNvwEwMMq7&_nc_oc=AdoT516xUXMyn6gWNmKWy11Enxh-CX1JO0839nA5OP6ACL6hRGfalptFXohiNonVJuc&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2QYBdqCjx_zIaoN0lFiVv91jncQYaafOTUalhDucz8ig&oe=69DDA175" alt="Pimenta Estética ad" />
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent-hou1-1.xx.fbcdn.net/v/t39.35426-6/525991472_24296501273316054_6054626384183674425_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=110&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Q8kO5QFGAuoQ7kNvwHpnSoH&_nc_oc=AdreId2mfpZuaUhNKRGQ5Qoi7iOVnxM318BFPOlQ91DAUkcj2_52HPruHlaAquRPhAY&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=S-tH1tGGiTZBH_F7Y2alFg&_nc_ss=7a389&oh=00_Af2S6dd6kikfr_Dy0fOxahUqmL8-TKW2HUSvjNuR2q0XJQ&oe=69DDB76B" alt="Pimenta Estética" />
+            <div><div class="creative-name">Pimenta Estética Ads</div><div class="creative-date">jul/2025 · B2B Equipamento</div></div>
+          </div>
+          <div class="creative-title">Faça seu orçamento 👉🏼</div>
+          <div class="creative-text">Não perca mais clientes de depilação por limitações de fototipo. O laser Ácrus, com sua tecnologia Triple Wave, combina 3 comprimentos de onda e é eficaz para todos os tipos de pele e pelo, inclusive os mais claros e finos.</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Cadastrar</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1821182445096807" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 11: GiO Batel DCO - 2 imagens -->
+      <div class="creative-card">
+        <div class="creative-media" style="position:relative;">
+          <span class="format-badge">DCO · Carrossel</span>
+          <div class="creative-cards-row">
+            <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/464192007_1056876242903296_5185095184393710293_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ToAExnIGMSQQ7kNvwHnd3ul&_nc_oc=Adp9RcOrpzeLl_xcVKLV0L4yRlgL9WoueC2q5vmTSEMK-xqQ3syQhhrwrZI25sDr148&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af19YbAwrfRVIwBJ1yS-s_aFxfUQlfvOqEpZpCrYDSZf0Q&oe=69DDC79F" alt="card 1" />
+            <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/464168952_535329219213882_6424107536371843918_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=LSAytsjwp5UQ7kNvwHt_47f&_nc_oc=Adr06MfiFt5PC3G-vYkaghC8c_udEB35BvPykAj6_VyHXecskYWDaQgWBTsvIEpV7dM&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af0XRmCYzQcHt3dtRscgZb1TwZE9dAY1F1aIWGbFimGNlQ&oe=69DDCB59" alt="card 2" />
+          </div>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/464103032_561583102915203_5717557856788984343_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=105&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Ca41vj4kBRQQ7kNvwGhe6Qs&_nc_oc=AdpE3fD1hf_CayOuVJpcO-zW9MEWPSUTkwA5nMQijiJTpx14YxRmQtKZGk8wtIRMWFI&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af3sXESbirI6PlOKXJ9DbgWob2ATLUVtALuj0wwdkzGwVw&oe=69DDA32F" alt="GiO Batel" />
+            <div><div class="creative-name">GiO Batel Estética Avançada</div><div class="creative-date">out/2024 · Ativo há 539 dias</div></div>
+          </div>
+          <div class="creative-text">Promoção Relâmpago⚡ 🛑 40 Sessões com precinho de 20. ➡️ Parcelamento facilitado em até 12x sem juros no cartão de crédito. ✅ Resultado prolongado ✅ Procedimento é rápido ✅ Fácil ✅ Sem dor</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">WhatsApp</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1961346330998010" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 12: ArqueSpa VIDEO -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/476301925_1731429757438338_2857535090765836260_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=OZ1hmXQTDmUQ7kNvwFV5aAG&_nc_oc=AdoA6SEsZEpnz9O4GMh8HBYv5Gc6qGvK2eo_tAECsJ4LnczHA01DQlCB6Zs9rOhoGZQ&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af0-D4CxR9lWMUbYL88xoo3wJJBWKzeNWF-UEp-FRzBVOg&oe=69DDA2DA">
+            <source src="https://video.fric1-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQPFuwOJ8jKEfK-Ec3SiOKrlqRhN-HclTaiNl0GSRdLcn-GSh9XlFhK0z2inhAO-kfFzWeik3yrMGHP2RI3mg7dlUIGZOpA8O_Lg5iow8b-x9g.mp4?_nc_cat=100&_nc_oc=AdpdEv6mll2VIWXR9jjwd2orFzA_KZk5xJizeoZa6BVWoufekFUT7XHZWurk72Lr5AQ&_nc_sid=5e9851&_nc_ht=video.fric1-1.fna.fbcdn.net&_nc_ohc=XD9bmhUDXs0Q7kNvwGjTsKw&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjExNDQ5Njk1MTQwNzk2MTAsImFzc2V0X2FnZV9kYXlzIjo0NDEsInZpX3VzZWNhc2VfaWQiOjEwMTAxLCJkdXJhdGlvbl9zIjo0NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=8bf0d9aba5dc5f36&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9CMzRBQkNBQ0QwOUYzM0MyRTM5NzQyQTlEOEI2NTNCMl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhg6cGFzc3Rocm91Z2hfZXZlcnN0b3JlL0dPZWRTaHl6NjFYUWN4Y0NBSW1xVFN4WW9pSnBidjRHQUFBRhUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACb01dLS_9WIBBUCKAJDMywXQEe7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZeqdAQA&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&_nc_zt=28&oh=00_Af3AOqENh6AvnmfbgNa-Dm4ZUjlLQKNHpqIhW9Q0BzcWVQ&oe=69DDC4E0" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/476162341_916248393673170_1088842255992436527_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=102&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=fX-hKiGWSdwQ7kNvwEtguaZ&_nc_oc=AdrxVTYAZY0tAfWv4ufSALgXsf_WWZSO30Kdr6GNoZQs3ipUDAnwvj2DKQiofbGFdpI&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af1jPIvZl83GQInBhprLguGn1sCngFKqKZ2-OV7UfGdTLA&oe=69DDA9B3" alt="ArqueSpa" />
+            <div><div class="creative-name">ArqueSpa</div><div class="creative-date">fev/2025 · Ativo há 441 dias</div></div>
+          </div>
+          <div class="creative-text">quem é sua prioridade? 🌿 imagine um espaço onde cada detalhe foi pensado para o seu bem-estar. na @arqueclinicaspa, você encontra tratamentos que relaxam o corpo, renovam a pele, te ajudam a chegar na sua melhor versão e ainda recarregam as energias.</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Enviar mensagem</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1358999601754844" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 13: Laser Touch Goiânia VIDEO -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/450566603_993848705745510_4376703739696332428_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=k4rhoXsDcu8Q7kNvwFjR0-2&_nc_oc=AdrTwTdG3L5dzx2aYZwZE0qQEKMTVP2sf6rvQtfhyW2jQmSQQAv7fLUTXH8GfyD_wyA&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af2Ucu_QRy9KeAqw-4Y6F77LS7fdUH6NXaLpst_B6VZ5sw&oe=69DDD716">
+            <source src="https://video.fric1-1.fna.fbcdn.net/v/t42.1790-2/450596836_987905212967887_777377226544331883_n.?_nc_cat=110&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=lni33ZIKAR8Q7kNvwHGCcpr&_nc_oc=Adq9Muj7AwUZLbW5Hvba2xlgIuMkZ_O5OZcs515RJlnxP9MMqZeaOEPS73X0ufNnsm0&_nc_zt=28&_nc_ht=video.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af1y5ljDQpNRj1_oQSAt1vQvIGSnqOrGBHDhe4aQro_rTQ&oe=69DDA5AC" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/450246657_943570100792393_4100655334033539525_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=101&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Jo0kc8c7kvAQ7kNvwF97IS3&_nc_oc=Adr9IU7lbgb7zXhbEnELMxGFLJeriA3z6VfYw15_wnxU4kUCIinGNqK0h6x62AWhyS0&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af2BiNarOSLNr5yHp0a2Ssf_WJN9JnLcyoFiE8WRFC6Ntg&oe=69DDCD44" alt="Laser Touch" />
+            <div><div class="creative-name">Laser Touch Goiânia</div><div class="creative-date">abr/2025 · Ativo há 364 dias</div></div>
+          </div>
+          <div class="creative-text">Indolor, seguro e confortável! Descubra os benefícios incríveis da depilação a laser e diga adeus aos pelos indesejados de forma eficaz. Agende já o seu tratamento e dê a sua pele o toque de cuidado que ela merece.</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">WhatsApp</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1060190099275246" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 14: Pello Menos CAROUSEL - 2 imagens -->
+      <div class="creative-card">
+        <div class="creative-media" style="position:relative;">
+          <span class="format-badge">Carrossel</span>
+          <div class="creative-cards-row">
+            <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/548191346_757969177110441_5779939978528721391_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=FPO4phUyTekQ7kNvwF3-lIJ&_nc_oc=AdowEDfxIFei4hmWtP_DNMq4Qnz1AJv5A2yQtPqH85utrpbhRFJoAZnmt2heEnZ7-KE&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af2Wh2QFW1ElH5OT01e3csDe8r3qRptGg7qtH2INKE3Xjg&oe=69DDD652" alt="card 1" />
+            <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/548195257_2052635442215271_5518912286272707641_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rjL1__tZgesQ7kNvwFUB_xO&_nc_oc=AdrfrIMtWguPJKXCbRBLHBu4fM5ZI7T7_kQGci-EeWiFYg7pgj1Ej8N7jI2ur5s5HSM&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af2kPl8H35HB_PjiK46DRtRAMX12hH9JrwKs54_4t53cCQ&oe=69DDCF16" alt="card 2" />
+          </div>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/548406637_1118230846562209_5755260810253205148_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=JcJhLFxQLmIQ7kNvwEsfzfM&_nc_oc=AdpNo-Wb8MGLmkVdFSqT68bm4Mumudhx-lgxLttypVc6-NYV0PtVPBTYz09y_DP4NwQ&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af1bVXhbdiBqpLM7jUUqP0oXLzymkx3K7fq7ByRJtpLJMg&oe=69DDCC4C" alt="Pello Menos" />
+            <div><div class="creative-name">Pello Menos Depilação</div><div class="creative-date">set/2025</div></div>
+          </div>
+          <div class="creative-title">Pello Menos Depilação</div>
+          <div class="creative-text">Já pensou em fazer depilação a laser sem burocracia? Na Pello Menos, você não precisa de consulta ou agendamento: é só chegar e fazer! ✅ Atendimento rápido e prático ✅ Resultados visíveis desde as primeiras sessões</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Fale conosco</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=769417719169970" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 15: Pello Menos IMAGE -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Imagem</span>
+          <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/546631251_798804449220003_8826325348095730242_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=y_OkwZ-vvOYQ7kNvwEbC0O9&_nc_oc=AdoA8oa_6EGhxIQTxb7NcR2ed2qKxwkX1DrM5pwDsrXf5IeV0dzmY64MRNmD6D613KA&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af1yOPzC8lFXuq1Csx6wddrujlNBoy3c5NVTkuT8qsTU3A&oe=69DDA68B" alt="Pello Menos Laser" />
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/548307902_2927403197442788_8981864465008156210_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=106&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=p0p9RqvBhd4Q7kNvwE7cr8O&_nc_oc=AdodpZGPchGB4t5yIvi5F1lvVA34M0VtUStRytmi7MSMOs7_j5jRNvYjqEg0JCAxjRk&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af2gyQW_ZJ5WFcSf_WSmoX7i-x6dRaaHsvn9fxleAs4LdQ&oe=69DDC2D5" alt="Pello Menos" />
+            <div><div class="creative-name">Pello Menos Depilação</div><div class="creative-date">set/2025</div></div>
+          </div>
+          <div class="creative-title">Pello Menos Laser</div>
+          <div class="creative-text">Já pensou em fazer depilação a laser sem burocracia? Na Pello Menos, você não precisa de consulta ou agendamento: é só chegar e fazer! ✅ Atendimento rápido e prático ✅ Resultados visíveis desde as primeiras sessões ✅ Mais conforto e liberdade</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Fale conosco</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1336938151474913" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 16: GiOlaser DCO - 2 imagens -->
+      <div class="creative-card">
+        <div class="creative-media" style="position:relative;">
+          <span class="format-badge">DCO · Carrossel</span>
+          <div class="creative-cards-row">
+            <img src="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/571322228_1159012248930021_2426379114579482108_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=l5EOp9z1QSQQ7kNvwEfjGn6&_nc_oc=AdqfPVoY9IZEIoRoDDqHhRPRXUAamQ9sr0IpZsDXUodL9zK6mI3yUQjtMRVt0piGEJo&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af3fQaAmD7wH8AOpLQ9BxkaODsIir5xDq8JYTRlguk3vhQ&oe=69DDC49E" alt="card 1" />
+            <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/570616698_798547443042378_99161869992579100_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Qa2M4wmjG38Q7kNvwFFLXLe&_nc_oc=AdpQH7s1xj6sOXhkP61nF9WfMHDHcUAh0fTbIAR4sP7Ul33ioiBF1yfEay38Cy8cYQs&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af0BxAaPNRrAghmLh3TcMKvM6-bQHsnm74h-cEkZbbMV5w&oe=69DDAB58" alt="card 2" />
+          </div>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/571041534_1465417864519367_7888011820949564992_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=106&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=M8m3yLRJkcAQ7kNvwG_ZyWG&_nc_oc=AdpxRcH6ngaoRSDCEqRW-gRfc06f7mUs26A4TEaGR8pzOzzeezXjAiZtWyK5KGXXuKw&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af0nUki2vR47iR-BsF1gaZoTXdao8FrXIrcr2zc9JCi15Q&oe=69DDD727" alt="GiOlaser" />
+            <div><div class="creative-name">GiOlaser Pátio Cianê</div><div class="creative-date">out/2025</div></div>
+          </div>
+          <div class="creative-text">Quer se livrar dos pelos, da foliculite e da lâmina? 🥰 ✅ Resultados nas primeiras sessões ✨ ✅ Mais conforto e agilidade sem uso de gel ✅ Todos os tipos de pele. Vem pra GiO! Clínica referência em depilação a laser! 💜</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Saiba mais</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=799961956129360" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 17: Pello Menos VIDEO -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo</span>
+          <video controls preload="none" poster="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/547342991_800892755636012_5977301262017144934_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=24HH3F0J7hcQ7kNvwHPYDLi&_nc_oc=AdpP3h0dguXCb9sNX7DFv_e9yVRc5TX_EbHFK49vbcTOcm5TqyDlnLhf1HeRDSJhPgc&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af3AcjlPoITbZO7gwqnKjH-pYac5kvOdcMhgswSpq6DELA&oe=69DDA867">
+            <source src="https://video.fric1-2.fna.fbcdn.net/o1/v/t2/f2/m366/AQMYZTJxSOFnU17mpHnn6aw1fNNkFvHWcQyDKS3u2ypb16Ss6_cgwas-dZw-brBjlxKwv-cqQo4WgdOqDc4o4c2fVU7-HmEyMEwfP3HHfPq4fw.mp4?_nc_cat=105&_nc_oc=AdrbmPzjl358whntWHUqLm5gZ3wxU4mdRmRMkk9oZoy_xVIyqrPFhsUwhlzN3lamwew&_nc_sid=5e9851&_nc_ht=video.fric1-2.fna.fbcdn.net&_nc_ohc=_scFcdIWrFQQ7kNvwHVoS5z&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEyOTUzODM4OTU0MjU5MTcsImFzc2V0X2FnZV9kYXlzIjoyMjksInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=17cc1067f0da9191&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9DMjRBQjk0NDFFOEY1MjFDQzhCRjg2MDA3ODIzRDc5Q19tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0JGNDIzMjYxMzVCRkJGNTZFMzlDQ0NBNjRBRTRDODg1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACb6jfqOoonNBBUCKAJDMywXQDUZmZmZmZoYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&_nc_zt=28&oh=00_Af0F2yPE9PFea7rYZ2WPBAK3YUIyNfOX3xo6fuBWx3eKqQ&oe=69DDB04B" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/547258736_2662368610771197_2016536962598711311_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2nCn_bc-L_sQ7kNvwHbdDqz&_nc_oc=Adr-a6pacrjrGaSc5_krshNVP6nRxeK5xFHhPq6R1ELjb4jmqyRMp2GmJPv0c9yZy-0&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af20ZhbND2JuqoimbWx49blXRrSH1uFSu4Nkk0wWw6HMHg&oe=69DDBEC2" alt="Pello Menos" />
+            <div><div class="creative-name">Pello Menos Depilação</div><div class="creative-date">set/2025 · Ativo há 229 dias</div></div>
+          </div>
+          <div class="creative-title">Pello Menos Laser</div>
+          <div class="creative-text">Já pensou em fazer depilação a laser sem burocracia? Na Pello Menos, você não precisa de consulta ou agendamento: é só chegar e fazer! ✅ Atendimento rápido e prático ✅ Resultados visíveis desde as primeiras sessões</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Fale conosco</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1364104261989136" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 18: LypeDepyl VIDEO -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo · 898 dias ativo</span>
+          <video controls preload="none" poster="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/431698453_915009790367848_7782390745960837706_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=lOHe94CMulYQ7kNvwHWeI6M&_nc_oc=AdpTo2jrDMBcubnZhJ5JcyqUjNCs645GM2HCe3bu76f0dlLcfmyEr6_xcY8OINaxiV8&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af0e-GXcvos-WbGHjeYw-OTnJjA65TPoPq7JKr1o2sy-4A&oe=69DDAA8D">
+            <source src="https://video.fric1-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNDHIKMiFOidnsA-2lWz9fhGRc_HFkhX2uPg7OOdN2xm7oknfhllYxN3cc_MYPC36r9y7zUFSfcwdKm9ly2FY2kLVL6MtfQ1hF1FQnu6RSssA.mp4?_nc_cat=110&_nc_oc=AdqoxqB82DOhx51gfPEm3KSGQoo3Ba2sJATU0l4uwb9uc2shM0xasS2fMKyRzguUSnA&_nc_sid=5e9851&_nc_ht=video.fric1-1.fna.fbcdn.net&_nc_ohc=DzMYEZB4LooQ7kNvwEO0Ao2&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEwMzAxNjMxOTgzMTc2MTUsImFzc2V0X2FnZV9kYXlzIjo4OTgsInZpX3VzZWNhc2VfaWQiOjEwMTAxLCJkdXJhdGlvbl9zIjo4OCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=415909b1fd52d1e4&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC82NzRCRjFEMzM4ODVFNzY1NUVCMzI1RjAyQUVBNTU4Ql9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhg6cGFzc3Rocm91Z2hfZXZlcnN0b3JlL0dEYmpmUmNVbHBYS2JUb0JBRk5sUjJNOHFOTmJidjRHQUFBRhUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACbe0Pj3sbvUAxUCKAJDMywXQFYszMzMzM0YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZeqdAQA&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&_nc_zt=28&oh=00_Af0XACSlAI5LPAvV_07fLZphRTZ7zg9xKIOgw_77DbRFwA&oe=69DDC6C2" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/431755147_940489474446784_8279795619728637172_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7wzXJB4gzuUQ7kNvwEjp-1I&_nc_oc=Adr0I4HxygdB1HnPLyfx9nr4OWug8Z2gC3q0PzdRU91cJuqTi6OJBagV-2q27FDS9w8&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af15JGsStpAxJ8_cTzHTiKRjmGP-b_tKKmouL7IlBcbJoA&oe=69DDCA90" alt="LypeDepyl" />
+            <div><div class="creative-name">LypeDepyl Blumenau</div><div class="creative-date">mar/2024 · <strong>898 dias ativo</strong></div></div>
+          </div>
+          <div class="creative-text">Com nossa tecnologia Triple Wave você consegue eliminar os pelos de forma mais rápida e eficaz, usando desde a primeira sessão os parâmetros ideais conseguimos um resultado desde a primeira sessão! Faça agora seu orçamento!</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Ver perfil IG</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1385679585480960" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 19: Medical San DCO - 2 vídeos -->
+      <div class="creative-card">
+        <div class="creative-media">
+          <span class="format-badge">Vídeo · B2B</span>
+          <video controls preload="none" poster="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/596436370_889699973623895_8684693450298102683_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=KdVE_-k84IwQ7kNvwGPsfJl&_nc_oc=Ado7EGzKW4UjkKuALx6fhXrQhxALewmHVm_2GgWA82RIqdaZI5dvEBFB6AQjZdh4Zho&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af1k9Asj8oLcLFJb2xu4T_1yg3F_hEyGduaLQO7nqBjUQA&oe=69DDC6FA">
+            <source src="https://video.fric1-2.fna.fbcdn.net/o1/v/t2/f2/m366/AQNlhNGcDpaR8je9_QXo4BwycEmwvFMp7kwz4KjaF86FmLt7tmYwTwvvh2AUJHUz--PVe8qYxFjQJ28hmBVt2zDs5vBL1cQKKyz-LI_UV4hGuA.mp4?_nc_cat=111&_nc_oc=AdrSvQZaJsTnFmDqrW_Bub2NJkc0hf3TAxU1tUUC5skHHf-8udSABVjlWg1eVVRlFno&_nc_sid=5e9851&_nc_ht=video.fric1-2.fna.fbcdn.net&_nc_ohc=F-dSjrahKwQQ7kNvwERKw6l&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE0NzA0Mzg1NTM5NTE0MzUsImFzc2V0X2FnZV9kYXlzIjozNTksInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=6d649ab410dd51ca&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC81RjQ0QjRBMjk5RjEzNkVBOTY2MDExMjBBQzQ2MkFCN19tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhg6cGFzc3Rocm91Z2hfZXZlcnN0b3JlL0dIbC1UQjFjMGxwV2FwOEVBT2RRbzJuNXVFd2tidjRHQUFBRhUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACaW8-D65NacBRUCKAJDMywXQDhbZFocrAgYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&_nc_zt=28&oh=00_Af3UtRtmTYo8n0MAMid8pHCzm176HyGG6iiMmL7gpIGuwQ&oe=69DDBF31" type="video/mp4" />
+          </video>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/596434174_1380754516783301_4447381761984555172_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=107&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=NFDuxFDrPcwQ7kNvwFGDhIe&_nc_oc=AdroS_uOZXDYjErB1xeo4wEObnMWfRN-GlwFuQnMB6bLDpFDfL4yHOvjbw59WzSEq7Q&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af2BrKDmVtRBlNmKypr8yUn5pvokqcfMzzUMnioTrdYdgA&oe=69DDA80D" alt="Medical San" />
+            <div><div class="creative-name">Medical San Shop</div><div class="creative-date">dez/2025 · B2B Equipamento</div></div>
+          </div>
+          <div class="creative-text">🔥 Hakon + 50kg de Gel! Parcelas a partir de R$ 2.690,00! O Hakon é o equipamento mais potente do mercado, com 150J/cm² de potência óptica e 40 milhões de disparos. Tecnologia 4D emite simultaneamente 4 lasers (Rubi, Alexandrite, Diodo e ND-YAG).</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">Saiba mais</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=855876353513966" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD 20: Lisô Laser DCO - 2 imagens -->
+      <div class="creative-card">
+        <div class="creative-media" style="position:relative;">
+          <span class="format-badge">DCO · Carrossel</span>
+          <div class="creative-cards-row">
+            <img src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/550521076_643217968541007_8414175039835396439_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=47es7jd6gZYQ7kNvwGhauCT&_nc_oc=AdpISBzYowkVVBnekMk-im0E4VgecLTCdVNO3YqONPE-nz5lD1UM39FTkC8c9o1-lA0&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af12vTQICH2X3LiYv3Ls9oujMYYWCM6eYAL_SgDcAs6bTA&oe=69DDD62B" alt="card 1" />
+            <img src="https://scontent.fric1-2.fna.fbcdn.net/v/t39.35426-6/550675992_1500464968051967_8031075167856984749_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9bExGQi5Z3sQ7kNvwHIVNkc&_nc_oc=AdqU7pWaX-qD2iHy_BiKNWiUXe1bqP6BG6iwSU1WncYogJf_2GeSVrfZ1zKsyZ8pFS8&_nc_zt=14&_nc_ht=scontent.fric1-2.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af1iDWg_0a9zazNMcV0FHehoug1alQSGDEnYqCqpvmb-aA&oe=69DDA4EE" alt="card 2" />
+          </div>
+        </div>
+        <div class="creative-body">
+          <div class="creative-advertiser">
+            <img class="creative-avatar" src="https://scontent.fric1-1.fna.fbcdn.net/v/t39.35426-6/549808885_1315074993617013_4400725520697071413_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=110&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=wgWfbJBxXOsQ7kNvwHlDxO4&_nc_oc=Ado1Km4hlkXCsmvcGXCoa1pWBr8hp1N_MT9Lp_Hf2jdListooprpzhgx1GonPgRtUvE&_nc_zt=14&_nc_ht=scontent.fric1-1.fna&_nc_gid=7oI9OvWtE5ILMNCuBaLhOA&_nc_ss=7a389&oh=00_Af0J1ySuh3urwX94sNkzTEZUTH0M1h8updaWn3v9cc6b9Q&oe=69DDD4C3" alt="Lisô Laser" />
+            <div><div class="creative-name">Lisô Laser — Itapema</div><div class="creative-date">set/2025</div></div>
+          </div>
+          <div class="creative-text">🚨 Atenção, mulheres que sofrem com pelos, alergia ou foliculite! Se você nunca fez depilação a laser, essa é a sua chance de mudar isso antes do verão! ☀️ 🎁 Clique no link e ganhe um presente exclusivo para começar sua jornada rumo à pele lisinha, saudável e sem sofrimento!</div>
+          <div class="creative-cta-row">
+            <span class="creative-cta-badge">WhatsApp</span>
+            <a class="creative-lib-link" href="https://www.facebook.com/ads/library/?id=1435187997564247" target="_blank">↗ Ver no Meta</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
   <!-- ANUNCIANTES -->
   <section>
